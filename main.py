@@ -5,7 +5,7 @@ from aiogram.client.default import DefaultBotProperties
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from services.rabbitmq.consumer_ads import start_async_consumer
 from db.database import create_db
-
+from utils.message_every_hour import message_every_hour
 
 
 from aiogram import Bot, Dispatcher
@@ -22,7 +22,7 @@ load_dotenv()
 
 TOKEN = str(os.getenv("BOT_TOKEN"))
 
-# scheduler = AsyncIOScheduler(timezone='Europe/Moscow')
+scheduler = AsyncIOScheduler(timezone='Europe/Moscow')
 
 
 
@@ -40,12 +40,12 @@ async def main():
     
     await create_db()
 
-    # dp.include_router(test_router)
+    
 
     # scheduler.add_job(check_messages, 'interval', seconds=10, args=[bot])
-    # scheduler.add_job(push_ad, 'interval', hours=1, args=[bot])
+    scheduler.add_job(message_every_hour, 'interval', seconds=10, args=[bot])
 
-    # scheduler.start()
+    scheduler.start()
 
     dp.include_router(handlers.router)
 
@@ -59,6 +59,8 @@ async def main():
         consumer_task.cancel()
         await bot.session.close()
         await asyncio.sleep(0.1)
+        if scheduler.running:
+            scheduler.shutdown()
 
 
 
