@@ -20,10 +20,11 @@ class UserSettings(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     tg_id: Mapped[int] = mapped_column(BigInteger, unique=True)
-    items: Mapped[list] = mapped_column(String)
+    item: Mapped[list] = mapped_column(String)
     storage: Mapped[int] = mapped_column(Integer)
     city: Mapped[str] = mapped_column(String)
     state: Mapped[str] = mapped_column(String)
+    color: Mapped[str] = mapped_column(String)
     price_range: Mapped[str] = mapped_column(String)
     percent_market: Mapped[int] = mapped_column(Integer)
 

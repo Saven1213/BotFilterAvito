@@ -24,7 +24,7 @@ async def send_message_chat(bot: Bot, ad):
     f"📱 <b>{ad['title']}</b>\n\n"
     f"💰 <b>Цена:</b> <code>{ad['price']} ₽</code>\n"
     f"📉 <b>НИЖЕ РЫНКА НА {ad['below_market_percent']}%</b>\n"
-    f"📍 <b>Где:</b> {ad['location'] if ad['location'] else 'Не указано'}\n"
+    f"📍 <b>Где:</b> {ad['city'] if ad['city'] else 'Не указано'}\n"
     f"📋 <b>Описание:</b>\n<blockquote>{ad['description'][:200]}...</blockquote>\n\n"
     f"{'━' * 25}\n"
     f"🔗 <a href='{ad['url']}'>➡️ ПЕРЕЙТИ К ОБЪЯВЛЕНИЮ ⬅️</a>"

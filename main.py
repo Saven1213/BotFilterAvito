@@ -43,7 +43,7 @@ async def main():
     
 
     # scheduler.add_job(check_messages, 'interval', seconds=10, args=[bot])
-    scheduler.add_job(message_every_hour, 'interval', seconds=10, args=[bot])
+    scheduler.add_job(message_every_hour, 'interval', hours=1, args=[bot])
 
     scheduler.start()
 

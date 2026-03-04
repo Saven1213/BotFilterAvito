@@ -4,7 +4,7 @@ import json
 from loguru import logger
 from aiogram import Bot
 from utils.notify_sender import send_message_chat
-
+import json
 
 
 
@@ -29,7 +29,7 @@ async def start_async_consumer(bot: Bot):
                     async with message.process():
                         try:
                             ad = json.loads(message.body)
-                            logger.info(f"Received ad: {ad}")
+                            # logger.info(f"Received ad: {ad}")
 
                             await process_ad(ad, bot)
 
@@ -40,5 +40,7 @@ async def start_async_consumer(bot: Bot):
         logger.exception(f"RabbitMQ connection crashed: {e}")
 
 async def process_ad(ad: dict, bot: Bot):
-    
+    # print(json.dumps(ad, indent=4, ensure_ascii=False))
+
+
     await send_message_chat(ad=ad, bot=bot)

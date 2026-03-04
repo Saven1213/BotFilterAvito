@@ -15,3 +15,10 @@ async def add_user(user_id: int):
         user = User(tg_id=user_id, sub_days=0)
         session.add(user)
         await session.commit()
+
+async def get_users():
+    async with async_session() as session:
+        result = await session.execute(select(User))
+
+        users = result.scalars().all()
+        return users
